@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "operate-center": {
+      "command": "npx",
+      "args": ["-y", "operate-mcp"],
+      "env": {
+        "OPERATE_API_KEY": "${OPERATE_API_KEY}",
+        "OPERATE_API_URL": "https://operate.center"
+      }
+    }
+  }
+}

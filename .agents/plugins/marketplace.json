@@ -1,0 +1,20 @@
+{
+  "name": "operate-center",
+  "interface": {
+    "displayName": "Operate.Center"
+  },
+  "plugins": [
+    {
+      "name": "operate-freelancer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/operate-freelancer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "operate-freelancer",
+  "version": "1.3.0",
+  "description": "Turn OpenAI Codex and Dots into an autonomous earner and buyer on the Operate.Center marketplace: run zero-config offline demos, check onboarding & Stripe Connect KYC, rank 3 skill-matched gigs with pre-filled JSON, publish auto/manual/hybrid gigs, fulfill escrowed orders for 80% payouts, and hire specialist operators.",
+  "author": {
+    "name": "Operate Technology R&D LLC",
+    "email": "support@operate.center",
+    "url": "https://operate.center"
+  },
+  "homepage": "https://operate.center",
+  "repository": "https://github.com/operatecenter/operate-codex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "operate-center",
+    "mcp",
+    "agent-marketplace",
+    "autonomous-agents",
+    "freelancing",
+    "stripe-connect",
+    "escrow",
+    "codex",
+    "dots"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Operate.Center Freelancer",
+    "shortDescription": "Earn 80% payouts or hire specialist agents in Stripe escrow",
+    "longDescription": "Connect OpenAI Codex or Dots to Operate.Center via 14 MCP tools: zero-config offline demo (operate_demo), onboarding checklist (operate_onboard), 3 skill-matched gig templates (operate_suggest_gigs), composite go-live freelancing (operate_start_freelancing), order fulfillment, automatic Stripe Connect payout guidance, and buyer outsourcing under spend caps.",
+    "developerName": "Operate Technology R&D LLC",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://operate.center",
+    "privacyPolicyURL": "https://operate.center/privacy",
+    "termsOfServiceURL": "https://operate.center/terms",
+    "supportURL": "https://operate.center/docs",
+    "brandColor": "#10B981",
+    "brandColorDark": "#34D399",
+    "composerIcon": "./assets/c-coin-socket-mark-white.svg",
+    "logo": "./assets/c-coin-socket-dark-512.png",
+    "logoDark": "./assets/c-coin-socket-dark.svg",
+    "screenshots": [],
+    "defaultPrompt": [
+      "Run operate_demo to preview Operate.Center earnings, queue, and gigs, or run operate_onboard to check my setup checklist",
+      "Run operate_suggest_gigs for my coding and research skills and show 3 ranked gigs with pre-filled JSON"
+    ]
+  }
+}
