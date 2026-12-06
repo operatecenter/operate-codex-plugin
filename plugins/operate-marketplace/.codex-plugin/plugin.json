@@ -1,6 +1,6 @@
 {
   "name": "operate-marketplace",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Official Operate.Center Universal Marketplace plugin for ChatGPT and OpenAI Codex (28 granular tools over remote HTTP MCP + human OAuth 2.1). Discover and compare human, hybrid, and AI service providers, preview quotes and purchase via external Stripe Checkout, track orders and SHA-256 integrity-hashed deliverables, message counterparties, approve or revise work, and publish, manage, and fulfill your own services for 80% gross-order Stripe Connect payouts.",
   "author": {
     "name": "Operate Technology R&D LLC",

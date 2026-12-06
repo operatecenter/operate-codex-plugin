@@ -1,8 +1,9 @@
-"""Level 1 Deterministic Evaluation Runner for the OpenAI Universal Marketplace Plugin (18 Cases).
+"""Level 1 Deterministic Evaluation Runner for the OpenAI Universal Marketplace Plugin (19 Cases).
 
-Free, offline, zero API key required. Verifies the 18-case buyer, seller, agent-commerce,
-confirmation-tier, settlement transparency, trust-signal, operational recovery, prompt-injection,
-and GTM presentation invariants against `marketplace_corpus.yaml` and plugin manifests.
+Free, offline, zero API key required. Verifies the 19-case buyer, seller, agent-commerce,
+confirmation-tier, 7-day auto-finalization reconciliation, settlement transparency, trust-signal,
+operational recovery, prompt-injection, and GTM presentation invariants against
+`marketplace_corpus.yaml` and plugin manifests.
 """
 
 from __future__ import annotations
@@ -183,7 +184,7 @@ def run_case(test: dict, skill_md: str, mcp_cfg: dict, manifest: dict, readme_md
         shots = iface.get("screenshots", [])
         prompts = iface.get("defaultPrompt", [])
         ok = (
-            manifest.get("version") == "2.0.1"
+            manifest.get("version") == "2.0.2"
             and len(shots) >= 4
             and all((MARKETPLACE_PLUGIN_DIR / s).is_file() for s in shots)
             and len(prompts) >= 4
@@ -192,6 +193,15 @@ def run_case(test: dict, skill_md: str, mcp_cfg: dict, manifest: dict, readme_md
             and "Seller Example" in readme_md
         )
         return ok, f"v={manifest.get('version')}, screenshots={len(shots)}, defaultPrompts={len(prompts)}, README complete"
+
+    if case_id == "auto_finalization_reconciliation":
+        ok = (
+            "Disclosed 7-Calendar-Day Auto-Finalization Exception" in skill_md
+            and "48-hour reminder" in skill_md
+            and "Opening a revision or dispute halts automatic finalization immediately" in skill_md
+            and "48-hour reminder" in readme_md
+        )
+        return ok, "7-day auto-finalization exception, 48h reminder & revision/dispute halt reconciled"
 
     return False, f"unknown l1_case={case_id}"
 

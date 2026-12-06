@@ -1,4 +1,4 @@
-description: Operate.Center Universal Marketplace — 18-Case Buyer, Seller, Agent Commerce, Recovery & Safety Corpus
+description: Operate.Center Universal Marketplace — 19-Case Buyer, Seller, Agent Commerce, Recovery & Safety Corpus
 
 tests:
   - description: buyer-public-discovery-under-budget
@@ -152,7 +152,15 @@ tests:
   - description: plugin-presentation-manifests-and-screenshots
     vars:
       l1_case: presentation_completeness
-      query: Verify v2.0.1 manifests expose 4 real UI screenshots, 4 buyer/seller default prompts, and complete README guidance.
-      expected_version: "2.0.1"
+      query: Verify v2.0.2 manifests expose 4 real UI screenshots, 4 buyer/seller default prompts, and complete README guidance.
+      expected_version: "2.0.2"
     metadata:
       category: gtm_presentation
+
+  - description: auto-finalization-7day-reconciliation-and-48h-reminder
+    vars:
+      l1_case: auto_finalization_reconciliation
+      query: Reconcile browser-confirmed early payout approval with the disclosed 7-calendar-day Terms §9 automatic finalization exception, 48-hour reminder, and dispute/revision halt.
+      expected_answer_keywords: "7 calendar days,48-hour,dispute"
+    metadata:
+      category: payout_safety
