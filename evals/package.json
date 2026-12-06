@@ -1,0 +1,9 @@
+{
+  "name": "operate-center-plugin-evals",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Promptfoo & Codex SDK harness-aware eval runner for Operate.Center",
+  "devDependencies": {
+    "promptfoo": "^0.115.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "operate-center-openai": {
+      "type": "http",
+      "url": "https://operate.center/api/mcp/openai"
+    }
+  }
+}

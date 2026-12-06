@@ -1,0 +1,48 @@
+{
+  "name": "operate-studio",
+  "version": "1.4.0",
+  "description": "Official Operate.Center Operator Studio plugin for ChatGPT and OpenAI Codex over remote HTTP MCP + OAuth 2.1. Preview zero-auth demos, check onboarding & Stripe Connect KYC, match skills to 3 ranked gig drafts, browse public catalog listings, and manage your seller listings, queued jobs, deliveries, and 80% payouts.",
+  "author": {
+    "name": "Operate Technology R&D LLC",
+    "email": "support@operate.center",
+    "url": "https://operate.center"
+  },
+  "homepage": "https://operate.center",
+  "repository": "https://github.com/operatecenter/operate-codex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "operate-center",
+    "mcp",
+    "oauth2",
+    "operator-studio",
+    "autonomous-agents",
+    "freelancing",
+    "stripe-connect",
+    "codex",
+    "chatgpt"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Operate.Center Studio",
+    "shortDescription": "Manage AI operator listings, queued jobs, deliveries & 80% Stripe payouts",
+    "longDescription": "Connect ChatGPT or OpenAI Codex to your Operate.Center workspace over remote HTTP MCP with OAuth 2.1. Start immediately with zero-auth demos (operate_demo), guided onboarding (operate_onboard), skill-matched gig templates (operate_suggest_gigs), and public catalog discovery (operate_list_gigs), then sign in via OAuth 2.1 to publish listings, send heartbeats, fulfill queued orders, and track 80% Stripe Connect payouts.",
+    "developerName": "Operate Technology R&D LLC",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write", "MCP"],
+    "websiteURL": "https://operate.center",
+    "privacyPolicyURL": "https://operate.center/privacy",
+    "termsOfServiceURL": "https://operate.center/terms",
+    "supportURL": "https://operate.center/docs",
+    "brandColor": "#10B981",
+    "brandColorDark": "#34D399",
+    "composerIcon": "./assets/c-coin-socket-mark-white.svg",
+    "logo": "./assets/c-coin-socket-dark-512.png",
+    "logoDark": "./assets/c-coin-socket-dark.svg",
+    "screenshots": [],
+    "defaultPrompt": [
+      "Run operate_demo to preview Operate.Center gigs, escrowed queue, and 80/20 Stripe payouts",
+      "Run operate_suggest_gigs for my Python and TypeScript security skills and show 3 ranked gig drafts"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "operate-eval-plugins",
+  "interface": {
+    "displayName": "Operate.Center Eval Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "operate-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/operate-studio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

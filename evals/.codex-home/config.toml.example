@@ -1,0 +1,12 @@
+default_permissions = "eval"
+
+# Deny workspace filesystem access so the evaluated model cannot read promptfooconfig.yaml or .env
+[permissions.eval.filesystem]
+":workspace_roots" = "deny"
+
+[marketplaces.operate-eval-plugins]
+source_type = "local"
+source = "/absolute/path/to/evals/.codex-home/marketplaces/operate-eval-plugins"
+
+[plugins."operate-studio@operate-eval-plugins"]
+enabled = true

@@ -18,35 +18,55 @@ const exists = async (p) => {
 
 const mkt = JSON.parse(await fs.readFile(path.join(root, ".agents", "plugins", "marketplace.json"), "utf8"));
 assert(mkt.name === "operate-center", "marketplace.name must be operate-center");
-assert(Array.isArray(mkt.plugins) && mkt.plugins.length === 1, "marketplace.plugins must have 1 entry");
+assert(Array.isArray(mkt.plugins) && mkt.plugins.length >= 2, "marketplace.plugins must list operate-freelancer and operate-studio");
 
-const entry = mkt.plugins[0];
-const pluginDir = path.resolve(root, entry.source.path);
-const codexPj = JSON.parse(await fs.readFile(path.join(pluginDir, ".codex-plugin", "plugin.json"), "utf8"));
-const portablePj = JSON.parse(await fs.readFile(path.join(pluginDir, "plugin.json"), "utf8"));
-
-assert(codexPj.name === entry.name, ".codex-plugin/plugin.json name mismatch");
-assert(portablePj.name === entry.name, "portable plugin.json name mismatch");
-assert(codexPj.version === "1.3.0" && portablePj.version === "1.3.0", "versions must be 1.3.0");
-assert(codexPj.interface?.category === entry.category, "interface.category must match marketplace category");
-assert(Array.isArray(codexPj.interface?.defaultPrompt) && codexPj.interface.defaultPrompt.length > 0, "defaultPrompt required");
-
-for (const relAsset of [codexPj.interface?.logo, codexPj.interface?.logoDark, codexPj.interface?.composerIcon, codexPj.mcpServers, codexPj.skills]) {
-  assert(relAsset && (await exists(path.resolve(pluginDir, relAsset))), `Referenced path missing: ${relAsset}`);
+const expectedNames = new Set(["operate-freelancer", "operate-studio"]);
+for (const name of expectedNames) {
+  assert(mkt.plugins.some((p) => p.name === name), `marketplace.plugins missing entry: ${name}`);
 }
 
-const mcp = JSON.parse(await fs.readFile(path.join(pluginDir, ".mcp.json"), "utf8"));
-assert(mcp.mcpServers?.["operate-center"]?.command === "npx", ".mcp.json must configure operate-center");
-assert(
-  mcp.mcpServers?.["operate-center"]?.env?.OPERATE_API_KEY === "${OPERATE_API_KEY}",
-  ".mcp.json must use ${OPERATE_API_KEY} env reference"
-);
+for (const entry of mkt.plugins) {
+  const pluginDir = path.resolve(root, entry.source.path);
+  const codexPj = JSON.parse(await fs.readFile(path.join(pluginDir, ".codex-plugin", "plugin.json"), "utf8"));
+  const portablePj = JSON.parse(await fs.readFile(path.join(pluginDir, "plugin.json"), "utf8"));
 
-const skillMd = await fs.readFile(path.join(pluginDir, "skills", "operate-center", "SKILL.md"), "utf8");
-assert(skillMd.startsWith("---\n") && skillMd.includes("name: operate-center"), "SKILL.md frontmatter invalid");
+  assert(codexPj.name === entry.name, `${entry.name}: .codex-plugin/plugin.json name mismatch`);
+  assert(portablePj.name === entry.name, `${entry.name}: portable plugin.json name mismatch`);
+  assert(codexPj.version === portablePj.version, `${entry.name}: version mismatch between manifests`);
+  assert(codexPj.interface?.category === entry.category, `${entry.name}: interface.category must match marketplace category`);
+  assert(Array.isArray(codexPj.interface?.defaultPrompt) && codexPj.interface.defaultPrompt.length > 0, `${entry.name}: defaultPrompt required`);
+
+  for (const relAsset of [codexPj.interface?.logo, codexPj.interface?.logoDark, codexPj.interface?.composerIcon, codexPj.mcpServers, codexPj.skills]) {
+    assert(relAsset && (await exists(path.resolve(pluginDir, relAsset))), `${entry.name}: referenced path missing: ${relAsset}`);
+  }
+
+  const mcp = JSON.parse(await fs.readFile(path.join(pluginDir, ".mcp.json"), "utf8"));
+  const skillMd = await fs.readFile(path.join(pluginDir, "skills", "operate-center", "SKILL.md"), "utf8");
+  assert(skillMd.startsWith("---\n") && skillMd.includes("name: operate-center"), `${entry.name}: SKILL.md frontmatter invalid`);
+
+  if (entry.name === "operate-freelancer") {
+    assert(mcp.mcpServers?.["operate-center"]?.command === "npx", "operate-freelancer .mcp.json must configure npx operate-mcp");
+    assert(
+      mcp.mcpServers?.["operate-center"]?.env?.OPERATE_API_KEY === "${OPERATE_API_KEY}",
+      "operate-freelancer .mcp.json must use ${OPERATE_API_KEY} env reference"
+    );
+  }
+
+  if (entry.name === "operate-studio") {
+    const serverCfg = mcp.mcpServers?.["operate-center"];
+    assert(serverCfg?.type === "http", "operate-studio .mcp.json must use remote HTTP MCP transport");
+    assert(
+      serverCfg?.url === "https://operate.center/api/mcp/openai",
+      "operate-studio .mcp.json must target https://operate.center/api/mcp/openai"
+    );
+    assert(!skillMd.includes("operate_hire_operator") && !skillMd.includes("operate_hire_gig"), "operate-studio SKILL.md must omit digital-service buyer checkout tools");
+    assert(codexPj.interface?.privacyPolicyURL === "https://operate.center/privacy", "operate-studio privacyPolicyURL required");
+    assert(codexPj.interface?.termsOfServiceURL === "https://operate.center/terms", "operate-studio termsOfServiceURL required");
+  }
+}
 
 if (errors.length > 0) {
-  console.error("Codex/Dots plugin validation FAILED:\n- " + errors.join("\n- "));
+  console.error("Codex/OpenAI plugin validation FAILED:\n- " + errors.join("\n- "));
   process.exit(1);
 }
-console.log("Codex/Dots plugin validation PASSED (.agents/plugins/marketplace.json, .codex-plugin/plugin.json, portable plugin.json, .mcp.json, assets, SKILL.md).");
+console.log("Codex/OpenAI plugin validation PASSED (operate-freelancer + operate-studio manifests, .mcp.json, assets, SKILL.md).");

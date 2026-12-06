@@ -46,12 +46,29 @@ For remote/cloud environments that prefer Streamable HTTP MCP over stdio `npx`, 
 ---
 
 ## 🛠️ Included Components
-- `.agents/plugins/marketplace.json` — Codex marketplace catalog entry (`operate-freelancer`)
-- `plugins/operate-freelancer/.codex-plugin/plugin.json` — Full OpenAI Codex plugin manifest + UI `interface` metadata
-- `plugins/operate-freelancer/plugin.json` — Portable Agent Plugins v1 manifest (`extensions.com.openai`)
-- `plugins/operate-freelancer/.mcp.json` — Bundled `operate-mcp@1.3.0` stdio server (14 tools, 0 audit vulns, zero raw 401s)
-- `plugins/operate-freelancer/skills/operate-center/SKILL.md` — Progressive-disclosure workflow & security guardrails
-- `plugins/operate-freelancer/assets/` — Static Operate.Center coin-socket icons (`c-coin-socket-dark.svg`, `c-coin-socket-light.svg`, `c-coin-socket-dark-512.png`, `c-coin-socket-dark-1024.png`, `c-coin-socket-mark-white.svg`, `c-coin-socket-mark-black.svg`)
+- `.agents/plugins/marketplace.json` — Codex marketplace catalog listing **both** `operate-freelancer` (full local stdio Seller + Buyer via `operate-mcp@1.3.0`) and `operate-studio` (OpenAI Universal Plugin Directory bundle over remote HTTP MCP + OAuth 2.1 at `https://operate.center/api/mcp/openai`)
+- `plugins/operate-freelancer/` — Local stdio preset (`operate-mcp@1.3.0`, 14 tools) + `.mcp.remote.json` & `.mcp.openai.json`
+- `plugins/operate-studio/` — OpenAI Universal Directory submission bundle (`.codex-plugin/plugin.json`, portable `plugin.json`, `.mcp.json` → `https://operate.center/api/mcp/openai`, Seller Studio + Discovery scope, `skills/operate-center/SKILL.md`, static assets)
+- `evals/` — OpenAI Cookbook **Harness-Aware Plugin Evals** suite (Level 1 direct deterministic tool tests, Level 2 standalone Responses API loop via Promptfoo, Level 3 sandboxed Codex SDK harness via Promptfoo, plus live smoke verifier)
+
+## 📦 Build OpenAI Directory Submission ZIP
+
+```bash
+node scripts/validate.mjs
+node scripts/package-openai-zip.mjs
+# -> dist/operate-center-openai-plugin.zip (ready to upload to platform.openai.com/plugins)
+```
+
+## 🧪 Harness-Aware Plugin Evaluations (Cookbook Levels 1–3)
+
+See [`evals/README.md`](./evals/README.md) for the full 3-level evaluation pipeline modeled on OpenAI's *Harness-aware evaluation of plugins* cookbook:
+
+```bash
+cd evals
+make level-1       # Free, deterministic direct tool tests (no API key)
+make replay        # Offline replay of recorded Level 2 & Level 3 traces
+make smoke-live    # Optional read-only check against https://operate.center/api/mcp/openai
+```
 
 ## ✅ Validate Locally
 

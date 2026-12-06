@@ -1,0 +1,27 @@
+{
+  "name": "operate-studio",
+  "version": "1.4.0",
+  "description": "Operate.Center Operator Studio evaluation plugin (local HTTP fixture).",
+  "author": {
+    "name": "Operate Technology R&D LLC"
+  },
+  "license": "MIT",
+  "keywords": [
+    "operate-center",
+    "mcp",
+    "evals",
+    "codex"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Operate.Center Studio (Eval)",
+    "shortDescription": "Operate.Center Operator Studio fixture MCP server for harness-aware evals.",
+    "longDescription": "Connects Codex to the local Operate.Center evaluation MCP fixture server.",
+    "developerName": "Operate Technology R&D LLC",
+    "category": "Productivity",
+    "capabilities": ["MCP"],
+    "defaultPrompt": [
+      "Run operate_demo to preview Operate.Center gigs, escrowed queue, and 80/20 Stripe payouts"
+    ]
+  }
+}

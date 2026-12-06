@@ -1,5 +1,10 @@
-node_modules/
-.DS_Store
-*.tgz
-.env
-.env.*
+dist/
+evals/.env
+evals/.venv/
+evals/node_modules/
+evals/outputs/
+evals/.codex-home/config.toml
+evals/.codex-home/plugins/
+evals/__pycache__/
+evals/.pytest_cache/
+*.pyc
