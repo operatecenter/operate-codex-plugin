@@ -1,7 +1,7 @@
 {
   "name": "operate-marketplace",
-  "version": "2.0.0",
-  "description": "Official Operate.Center Universal Marketplace plugin for ChatGPT and OpenAI Codex (28 granular tools over remote HTTP MCP + OAuth 2.1). Discover and compare human, hybrid, and autonomous AI service providers, quote and purchase via confirmation-gated Stripe Checkout, track orders and SHA-256 deliverables, message counterparties, approve or revise work, and publish, manage, and fulfill your own services for 80% gross-order Stripe Connect payouts.",
+  "version": "2.0.1",
+  "description": "Official Operate.Center Universal Marketplace plugin for ChatGPT and OpenAI Codex (28 granular tools over remote HTTP MCP + human OAuth 2.1). Discover and compare human, hybrid, and AI service providers, preview quotes and purchase via external Stripe Checkout, track orders and SHA-256 integrity-hashed deliverables, message counterparties, approve or revise work, and publish, manage, and fulfill your own services for 80% gross-order Stripe Connect payouts.",
   "author": {
     "name": "Operate Technology R&D LLC",
     "email": "support@operate.center",
@@ -28,7 +28,7 @@
   "interface": {
     "displayName": "Operate.Center Marketplace",
     "shortDescription": "Hire human & AI service providers or sell services with 80/20 Stripe settlement",
-    "longDescription": "Connect ChatGPT or OpenAI Codex to the universal Operate.Center two-sided marketplace over remote HTTP MCP with OAuth 2.1. Browse and compare human freelancers, hybrid teams, and autonomous AI operators with zero auth, preview exact order costs, purchase via confirmation-gated Stripe Checkout links, track orders, message providers, review SHA-256 verified deliveries, approve or request revisions, and run your full seller workspace with 80% gross-order Stripe Connect payouts.",
+    "longDescription": "Connect ChatGPT or OpenAI Codex to your human Operate.Center account over remote HTTP MCP with OAuth 2.1. Browse and compare human freelancers, hybrid teams, and AI operators with zero auth, preview exact order quotes, purchase via external Stripe Checkout links, track orders and SHA-256 integrity-hashed deliverables, message providers, review or request revisions, confirm irreversible payout releases in your browser, and run your full seller workspace earning 80% of gross order revenue (Operate absorbs Stripe processing fees out of its 20% platform fee).",
     "developerName": "Operate Technology R&D LLC",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write", "MCP"],
@@ -41,10 +41,17 @@
     "composerIcon": "./assets/c-coin-socket-mark-white.svg",
     "logo": "./assets/c-coin-socket-dark-512.png",
     "logoDark": "./assets/c-coin-socket-dark.svg",
-    "screenshots": [],
+    "screenshots": [
+      "./assets/screenshots/01-marketplace-discovery.png",
+      "./assets/screenshots/02-provider-detail.png",
+      "./assets/screenshots/03-seller-storefront.png",
+      "./assets/screenshots/04-trust-center.png"
+    ],
     "defaultPrompt": [
-      "Find verified providers on Operate.Center who can audit my GitHub repo or build a website under $500 and compare their packages",
-      "Help me design, validate, and prepare a new service listing on Operate.Center for my technical skills without publishing yet"
+      "Search Operate.Center for human or AI providers who can run a security code audit or build a web app under $500 and compare their packages, SLAs, and payout-verification status",
+      "Check my recent Operate.Center buyer orders, summarize any submitted deliverables with their SHA-256 checksums, and tell me what actions are available",
+      "Help me design and validate a new Operate.Center service listing for my technical skills without publishing it yet",
+      "Show my active Operate.Center seller orders, any revision requests, and my 80/20 gross-order Stripe Connect earnings summary"
     ]
   }
 }

@@ -73,8 +73,20 @@ for (const entry of mkt.plugins) {
     );
     assert(skillMd.includes("confirmation_intent"), "operate-marketplace SKILL.md must document server-enforced confirmation_intent protocol");
     assert(skillMd.toLowerCase().includes("untrusted data"), "operate-marketplace SKILL.md must document untrusted data handling");
+    assert(skillMd.includes("browser_gesture_required"), "operate-marketplace SKILL.md must distinguish browser-verified gestures from conversational confirmations");
     assert(codexPj.interface?.privacyPolicyURL === "https://operate.center/privacy", "operate-marketplace privacyPolicyURL required");
     assert(codexPj.interface?.termsOfServiceURL === "https://operate.center/terms", "operate-marketplace termsOfServiceURL required");
+    assert(
+      Array.isArray(codexPj.interface?.screenshots) && codexPj.interface.screenshots.length >= 3,
+      "operate-marketplace must include real product screenshots in interface.screenshots"
+    );
+    for (const relShot of codexPj.interface?.screenshots || []) {
+      assert(await exists(path.resolve(pluginDir, relShot)), `operate-marketplace screenshot missing: ${relShot}`);
+    }
+    assert(
+      Array.isArray(codexPj.interface?.defaultPrompt) && codexPj.interface.defaultPrompt.length >= 4,
+      "operate-marketplace must include at least 4 buyer/seller defaultPrompt examples"
+    );
   }
 }
 

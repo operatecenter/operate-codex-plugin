@@ -8,7 +8,7 @@ L2_OUTPUT := outputs/l2-results.json
 L3_OUTPUT := outputs/l3-results.json
 
 .DEFAULT_GOAL := help
-.PHONY: help setup python-deps node-deps env config server server-no-instructions plugin-install test replay smoke-live level-1 level-2 level-3 l1 l2 l3 marketplace-level-1 smoke-marketplace-live
+.PHONY: help setup python-deps node-deps env config server server-no-instructions plugin-install test replay smoke-live level-1 level-2 level-3 l1 l2 l3 marketplace-level-1 smoke-marketplace-live audit-marketplace-live
 
 help:
 	@echo "Operate.Center — Harness-Aware Plugin Evals (OpenAI Cookbook Pattern)"
@@ -18,11 +18,12 @@ help:
 	@echo
 	@echo "Offline / Free (No API key required)"
 	@echo "  make level-1                Deterministic direct tool tests (Level 1 — Studio)"
-	@echo "  make marketplace-level-1    Deterministic 12-case Marketplace plugin checks (Level 1)"
+	@echo "  make marketplace-level-1    Deterministic 18-case Marketplace plugin checks (Level 1)"
 	@echo "  make replay                 Re-grade recorded Level 2 & Level 3 traces under data/"
 	@echo "  make test                   Run unit tests for grader & fixture logic"
 	@echo "  make smoke-live             Read-only smoke check against OPERATE_BASE_URL (/api/mcp/openai)"
 	@echo "  make smoke-marketplace-live Read-only smoke check against /api/mcp/openai/marketplace"
+	@echo "  make audit-marketplace-live Track B full 28-tool live contract & security audit"
 	@echo
 	@echo "Live Model Evals (Requires OPENAI_API_KEY in .env + running 'make server')"
 	@echo "  make server                 Start local HTTP MCP fixture server WITH initialize.instructions"
@@ -71,6 +72,9 @@ smoke-live:
 
 smoke-marketplace-live:
 	python3 smoke_marketplace_live.py
+
+audit-marketplace-live:
+	python3 audit_marketplace_live_contract.py
 
 marketplace-level-1:
 	python3 marketplace_level_one.py

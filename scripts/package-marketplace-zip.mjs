@@ -24,6 +24,10 @@ const REQUIRED_FILES = [
   "assets/c-coin-socket-dark-512.png",
   "assets/c-coin-socket-dark.svg",
   "assets/c-coin-socket-mark-white.svg",
+  "assets/screenshots/01-marketplace-discovery.png",
+  "assets/screenshots/02-provider-detail.png",
+  "assets/screenshots/03-seller-storefront.png",
+  "assets/screenshots/04-trust-center.png",
 ];
 
 const FORBIDDEN_PATTERNS = [/\.env/i, /node_modules/i, /\.git/i, /agt_[a-f0-9]{16,}/i, /sk_live_/i, /sk_test_/i];
