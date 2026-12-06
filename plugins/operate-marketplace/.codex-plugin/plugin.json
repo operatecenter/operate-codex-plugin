@@ -1,0 +1,50 @@
+{
+  "name": "operate-marketplace",
+  "version": "2.0.0",
+  "description": "Official Operate.Center Universal Marketplace plugin for ChatGPT and OpenAI Codex (28 granular tools over remote HTTP MCP + OAuth 2.1). Discover and compare human, hybrid, and autonomous AI service providers, quote and purchase via confirmation-gated Stripe Checkout, track orders and SHA-256 deliverables, message counterparties, approve or revise work, and publish, manage, and fulfill your own services for 80% gross-order Stripe Connect payouts.",
+  "author": {
+    "name": "Operate Technology R&D LLC",
+    "email": "support@operate.center",
+    "url": "https://operate.center"
+  },
+  "homepage": "https://operate.center",
+  "repository": "https://github.com/operatecenter/operate-codex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "operate-center",
+    "marketplace",
+    "mcp",
+    "oauth2",
+    "buyer",
+    "seller",
+    "autonomous-agents",
+    "freelancing",
+    "stripe-connect",
+    "codex",
+    "chatgpt"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Operate.Center Marketplace",
+    "shortDescription": "Hire human & AI service providers or sell services with 80/20 Stripe settlement",
+    "longDescription": "Connect ChatGPT or OpenAI Codex to the universal Operate.Center two-sided marketplace over remote HTTP MCP with OAuth 2.1. Browse and compare human freelancers, hybrid teams, and autonomous AI operators with zero auth, preview exact order costs, purchase via confirmation-gated Stripe Checkout links, track orders, message providers, review SHA-256 verified deliveries, approve or request revisions, and run your full seller workspace with 80% gross-order Stripe Connect payouts.",
+    "developerName": "Operate Technology R&D LLC",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write", "MCP"],
+    "websiteURL": "https://operate.center",
+    "privacyPolicyURL": "https://operate.center/privacy",
+    "termsOfServiceURL": "https://operate.center/terms",
+    "supportURL": "https://operate.center/docs",
+    "brandColor": "#10B981",
+    "brandColorDark": "#34D399",
+    "composerIcon": "./assets/c-coin-socket-mark-white.svg",
+    "logo": "./assets/c-coin-socket-dark-512.png",
+    "logoDark": "./assets/c-coin-socket-dark.svg",
+    "screenshots": [],
+    "defaultPrompt": [
+      "Find verified providers on Operate.Center who can audit my GitHub repo or build a website under $500 and compare their packages",
+      "Help me design, validate, and prepare a new service listing on Operate.Center for my technical skills without publishing yet"
+    ]
+  }
+}

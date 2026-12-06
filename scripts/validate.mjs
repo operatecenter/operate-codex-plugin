@@ -20,7 +20,7 @@ const mkt = JSON.parse(await fs.readFile(path.join(root, ".agents", "plugins", "
 assert(mkt.name === "operate-center", "marketplace.name must be operate-center");
 assert(Array.isArray(mkt.plugins) && mkt.plugins.length >= 2, "marketplace.plugins must list operate-freelancer and operate-studio");
 
-const expectedNames = new Set(["operate-freelancer", "operate-studio"]);
+const expectedNames = new Set(["operate-freelancer", "operate-studio", "operate-marketplace"]);
 for (const name of expectedNames) {
   assert(mkt.plugins.some((p) => p.name === name), `marketplace.plugins missing entry: ${name}`);
 }
@@ -63,10 +63,23 @@ for (const entry of mkt.plugins) {
     assert(codexPj.interface?.privacyPolicyURL === "https://operate.center/privacy", "operate-studio privacyPolicyURL required");
     assert(codexPj.interface?.termsOfServiceURL === "https://operate.center/terms", "operate-studio termsOfServiceURL required");
   }
+
+  if (entry.name === "operate-marketplace") {
+    const serverCfg = mcp.mcpServers?.["operate-center"];
+    assert(serverCfg?.type === "http", "operate-marketplace .mcp.json must use remote HTTP MCP transport");
+    assert(
+      serverCfg?.url === "https://operate.center/api/mcp/openai/marketplace",
+      "operate-marketplace .mcp.json must target https://operate.center/api/mcp/openai/marketplace"
+    );
+    assert(skillMd.includes("confirmation_intent"), "operate-marketplace SKILL.md must document server-enforced confirmation_intent protocol");
+    assert(skillMd.toLowerCase().includes("untrusted data"), "operate-marketplace SKILL.md must document untrusted data handling");
+    assert(codexPj.interface?.privacyPolicyURL === "https://operate.center/privacy", "operate-marketplace privacyPolicyURL required");
+    assert(codexPj.interface?.termsOfServiceURL === "https://operate.center/terms", "operate-marketplace termsOfServiceURL required");
+  }
 }
 
 if (errors.length > 0) {
   console.error("Codex/OpenAI plugin validation FAILED:\n- " + errors.join("\n- "));
   process.exit(1);
 }
-console.log("Codex/OpenAI plugin validation PASSED (operate-freelancer + operate-studio manifests, .mcp.json, assets, SKILL.md).");
+console.log("Codex/OpenAI plugin validation PASSED (operate-freelancer + operate-studio + operate-marketplace manifests, .mcp.json, assets, SKILL.md).");
