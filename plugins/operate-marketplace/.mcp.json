@@ -1,8 +1,33 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "operate-center": {
       "type": "http",
-      "url": "https://operate.center/api/mcp/openai/marketplace"
+      "url": "https://operate.center/api/mcp/openai/marketplace",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://operate.center/api/oauth/authorize",
+            "tokenUrl": "https://operate.center/api/oauth/token",
+            "registrationUrl": "https://operate.center/api/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "scopes": [
+              "mcp:read",
+              "mcp:buyer:read",
+              "mcp:buyer:write",
+              "mcp:buyer:checkout",
+              "mcp:buyer:approve",
+              "mcp:messages:write",
+              "mcp:seller:read",
+              "mcp:seller:write",
+              "mcp:seller:deliver"
+            ]
+          }
+        }
+      }
     }
   }
 }

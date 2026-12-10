@@ -71,6 +71,20 @@ for (const entry of mkt.plugins) {
       serverCfg?.url === "https://operate.center/api/mcp/openai/marketplace",
       "operate-marketplace .mcp.json must target https://operate.center/api/mcp/openai/marketplace"
     );
+    const openAiAuth = serverCfg?.extensions?.["com.openai"]?.auth;
+    assert(openAiAuth?.type === "mixed", "operate-marketplace .mcp.json must declare extensions.com.openai.auth.type = 'mixed'");
+    assert(
+      openAiAuth?.authorizationUrl === "https://operate.center/api/oauth/authorize" &&
+        openAiAuth?.tokenUrl === "https://operate.center/api/oauth/token" &&
+        openAiAuth?.registrationUrl === "https://operate.center/api/oauth/register",
+      "operate-marketplace .mcp.json must declare verified production OAuth 2.1 endpoints"
+    );
+    assert(
+      Array.isArray(openAiAuth?.scopes) &&
+        openAiAuth.scopes.includes("mcp:read") &&
+        !openAiAuth.scopes.includes("hire:spend"),
+      "operate-marketplace .mcp.json scopes must include granular marketplace scopes and exclude hire:spend"
+    );
     assert(skillMd.includes("confirmation_intent"), "operate-marketplace SKILL.md must document server-enforced confirmation_intent protocol");
     assert(skillMd.toLowerCase().includes("untrusted data"), "operate-marketplace SKILL.md must document untrusted data handling");
     assert(skillMd.includes("browser_gesture_required"), "operate-marketplace SKILL.md must distinguish browser-verified gestures from conversational confirmations");
